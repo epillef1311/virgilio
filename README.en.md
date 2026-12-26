@@ -18,4 +18,4 @@ python3 -I -B demo/demo.py
 
 The terminal prints the local address, username and temporary password. The demo uses synthetic data and a self-signed certificate. Press Ctrl+C to stop it.
 
-[Debian setup](docs/operations.md) · [Architecture](docs/architecture.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+[Debian setup](docs/operations.en.md) · [Architecture](docs/architecture.en.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

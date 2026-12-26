@@ -18,4 +18,4 @@ python3 -I -B demo/demo.py
 
 O terminal mostra o endereço, o usuário e a senha temporária. A demo usa dados fictícios e um certificado local autossinado. Para encerrar, pressione Ctrl+C.
 
-[Instalação no Debian](docs/operations.md) · [Arquitetura](docs/architecture.md) · [Segurança](SECURITY.md) · [Licença MIT](LICENSE)
+[Instalação no Debian](docs/operations.md) · [Arquitetura](docs/architecture.md) · [Segurança](docs/security.pt.md) · [Licença MIT](LICENSE)

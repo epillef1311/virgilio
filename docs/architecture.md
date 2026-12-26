@@ -1,29 +1,31 @@
-# Arquitetura · Architecture
+# Arquitetura
+
+[English](architecture.en.md)
 
 ~~~mermaid
 flowchart LR
-    N[Neighbor cache] --> C[Collector]
-    S[System metrics] --> C
-    J[Optional isolated readers] --> R[Local counters]
+    N[Cache de vizinhos] --> C[Coletor]
+    S[Métricas do sistema] --> C
+    J[Leitores isolados opcionais] --> R[Contagens locais]
     R --> C
-    C --> D[(Private SQLite)]
-    C --> A[Fixed summary fields]
-    A --> H[LAN dashboard]
-    D --> P[Authenticated API]
-    P --> U[Investigation UI]
-    D --> B[Local backup timer]
+    C --> D[(Banco SQLite privado)]
+    C --> A[Campos fixos do resumo]
+    A --> H[Painel da rede local]
+    D --> P[API autenticada]
+    P --> U[Painel de investigação]
+    D --> B[Temporizador de backup local]
 ~~~
 
 ~~~mermaid
 sequenceDiagram
-    participant C as Collector
+    participant C as Coletor
     participant D as SQLite
-    participant U as Analyst
-    C->>D: Store transition and evaluate rules
-    U->>D: Read timeline through authenticated API
-    U->>D: Attach event ID and timestamp to a case
-    D-->>U: Return saved evidence and revision
-    U->>D: Resolve or dismiss with expected revision
+    participant U as Analista
+    C->>D: Registrar a mudança e avaliar as regras
+    U->>D: Consultar a linha do tempo pela API autenticada
+    U->>D: Vincular o identificador e o horário do evento ao incidente
+    D-->>U: Retornar a evidência salva e a revisão
+    U->>D: Resolver ou descartar com a revisão esperada
 ~~~
 
 ## Componentes
@@ -35,9 +37,9 @@ sequenceDiagram
 - O navegador exporta oito totais com nomes fixos. A prévia inclui contexto adicional que não integra o arquivo.
 - scripts/maintenance.py executa operações locais. O processo web não oferece uma rota de restauração.
 
-## Boundaries
+## Limites de acesso
 
-Summary responses expose counts and time information on the allowed network. Detailed records stay behind the authenticated API. The collector reads optional summaries from separate services. Backups run under the Hub account. The demo creates a temporary data store and never starts the production collector.
+Na rede permitida, o resumo mostra contagens e horários. A consulta aos registros detalhados exige autenticação na API. O coletor recebe resumos opcionais de serviços separados. Os backups usam a conta do Hub. A demonstração cria um banco temporário e nunca inicia o coletor de produção.
 
 ## Estrutura da v1.1
 
