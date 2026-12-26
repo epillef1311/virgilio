@@ -33,6 +33,19 @@ class PublicTests(unittest.TestCase):
                 self.assertTrue(db.execute('SELECT 1 FROM incidents').fetchone())
                 self.assertEqual(db.execute('PRAGMA integrity_check').fetchone(),('ok',))
 
+    def test_farol_in_clean_distribution(self):
+        from distribution import PUBLIC, copy_files
+        from xml.etree import ElementTree
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)/'public'
+            copy_files(target,PUBLIC)
+            mark = ElementTree.parse(target/'docs/farol.svg').find('.//{*}path')
+            for page in ('index','security'):
+                html = (target/f'frontend/pages/{page}.html').read_text(encoding='utf8')
+                self.assertIn(f'<path d="{mark.attrib["d"]}"/></svg>VIRGILIO',html)
+            for readme in ('README.md','README.en.md'):
+                self.assertIn('docs/farol.svg',(target/readme).read_text(encoding='utf8'))
+
     def test_runtime_distribution(self):
         from distribution import copy_files, RUNTIME, PUBLIC
         self.assertTrue(set(RUNTIME).issubset(PUBLIC))

@@ -40,7 +40,9 @@ dialog{width:min(440px,94%);padding:26px}dialog::backdrop{background:#0d292675}
 dialog p{line-height:1.5}dialog input{width:100%;padding:12px;margin-top:7px;background:#f4f7f5;border:1px solid #dce4de;border-radius:9px;font:14px monospace}dialog label{display:block;margin-top:16px;font-weight:600}dialog button{font-size:14px;color:#17664d;font-weight:600}
 @media(max-width:760px){header{height:68px}.grid{grid-template-columns:1fr}.hero{padding:26px 21px}.hero .line{gap:8px;font-size:12px}.card{padding:16px}.link{display:flex;position:relative;align-items:center;gap:13px}.link .state{position:absolute;right:15px}.link .row:last-child{margin:0}.link .row:last-child>svg{display:none}.link b{font-size:17px}.network{display:block}#traffic{margin-top:15px}.head{margin-top:23px}.head small{font-size:12px}.grid{gap:10px}#cpuplot{height:46px}.num{font-size:27px}header small{display:none}.hero .tag{text-shadow:0 1px 3px #123}.rates{gap:36px}}
 #sentinel{margin-top:20px;padding:22px}
-#sentinel h2{font-size:20px;margin:0}
+#sentinel h2{display:flex;align-items:center;gap:8px;font-size:20px;margin:0;letter-spacing:.02em}
+#sentinel .logo{width:28px;height:28px;fill:#17664d;stroke:none}
+@media(max-width:400px){#sentinel>.row{flex-wrap:wrap;gap:8px}}
 #sentinel p{font-size:14px;line-height:1.6;color:#52655e}
 #events div{border-top:1px solid #e5ece8;padding:10px 0;font-size:14px;line-height:1.5}
 #events b{color:#965017;margin-right:10px}
@@ -59,7 +61,7 @@ dialog p{line-height:1.5}dialog input{width:100%;padding:12px;margin-top:7px;bac
 </div>
 <section class="card metric network"><div><b class="line"><i data-icon="net"></i>Tráfego de rede</b><div class="rates"><div class="rx">↓ Entrada<b id="rx">—</b></div><div class="tx">↑ Saída<b id="tx">—</b></div></div></div><canvas id="traffic" aria-label="Entrada e saída de dados nos últimos dois minutos"></canvas></section>
 <section class="card" id="sentinel">
-<div class="row"><h2>VIRGILIO</h2><span class="live off" id="watch">Conectando</span></div>
+<div class="row"><h2><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><path d="M2 16A37 37 0 0 1 62 16L39 21L32 15L25 21Z M1 24L25 27L20 60A32 32 0 0 1 1 24Z M63 24L39 27L44 60A32 32 0 0 0 63 24Z M29 22H35V28H29Z"/></svg>VIRGILIO</h2><span class="live off" id="watch">Conectando</span></div>
 <p id="coverage"></p>
 <p><a id="secureLink" hidden href="/seguranca">Abrir painel de segurança →</a></p>
 <b>Eventos recentes</b><div id="events"></div>

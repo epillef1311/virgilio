@@ -34,7 +34,7 @@ function notifyChanges(page){
  if(!page.items.some(item=>!item.read&&!old.has(item.key)))return
  try{
   desktopNotice?.close()
-  desktopNotice=new Notification('VIRGILIO',{body:'Há novas notificações na Central.',tag:'sentinel-alerts'})
+  desktopNotice=new Notification('VIRGILIO',{body:'Há novas notificações na Central.',tag:'sentinel-alerts',icon:farol.href})
   desktopNotice.onclick=()=>{
    if(session){window.focus();navigateTo('center')}
    desktopNotice.close()

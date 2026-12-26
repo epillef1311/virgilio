@@ -1,4 +1,4 @@
-# VIRGILIO
+# <img src="docs/farol.svg" width="36" height="36" align="absmiddle" alt=""> VIRGILIO
 
 [Português](README.md)
 

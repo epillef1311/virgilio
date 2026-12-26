@@ -9,7 +9,7 @@ if __name__=='__main__':
 from virgilio.layout import ROOT, RUNTIME, UNITS
 
 PUBLIC = RUNTIME + ('.gitattributes .gitignore .githooks/pre-commit .github/workflows/check.yml '
-    'README.md README.en.md SECURITY.md LICENSE docs/architecture.md docs/operations.md '
+    'README.md README.en.md SECURITY.md LICENSE docs/farol.svg docs/architecture.md docs/operations.md '
     'docs/screenshots/pulso.png docs/screenshots/matrix.png docs/screenshots/cyberpunk.png '
     'demo/demo.py scripts/install.py scripts/distribution.py tests/__init__.py '
     'deploy/systemd/sentinel-smart.timer deploy/systemd/sentinel-smart.service '

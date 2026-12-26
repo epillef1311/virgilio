@@ -1,6 +1,6 @@
 # Security policy
 
-VIRGILIO is the new name for Sentinel Home. The 1.0.x line remains supported while 1.1 is in development. Earlier development snapshots have no separate maintenance branch.
+VIRGILIO is the new name for Sentinel Home. VIRGILIO 1.1 is the current release. Security reports for Sentinel Home 1.0.x are also welcome. Earlier development snapshots have no separate maintenance branch.
 
 ## Private reports
 

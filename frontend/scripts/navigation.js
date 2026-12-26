@@ -1,7 +1,19 @@
 const themePicker=document.getElementById('theme')
 themePicker.value=document.documentElement.dataset.theme
+// Reuse the inline mark without fetching an image or changing the CSP.
+const farol=document.getElementById('farol')
+function updateFarol(){
+ const logo=document.querySelector('.brand .logo')
+ const color=getComputedStyle(logo).fill
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <rect width="80" height="80" rx="16" fill="#10151d"/>
+  <g transform="translate(8 8)" fill="${color}">${logo.innerHTML}</g></svg>`
+ farol.href='data:image/svg+xml,'+encodeURIComponent(svg)
+}
+updateFarol()
 themePicker.onchange=()=>{
  document.documentElement.dataset.theme=themePicker.value
+ updateFarol()
  try{localStorage.setItem('sentinel.theme',themePicker.value)}catch{}
 }
 for(const area of document.querySelectorAll('.hero,.welcome')){

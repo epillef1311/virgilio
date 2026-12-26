@@ -7,8 +7,8 @@ nav,main,#error{width:min(1120px,92%);margin:auto}
 nav,.row,form,.tools,.brand,.summary,a,button{display:flex;align-items:center;gap:12px}
 nav,.row{justify-content:space-between}
 nav{min-height:74px}
-.brand{font-size:19px;font-weight:700;letter-spacing:-.6px;gap:9px}
-.logo{display:grid;place-items:center;background:var(--teal);color:white;width:36px;height:36px;border-radius:12px}
+.brand{font-size:19px;font-weight:700;letter-spacing:.025em;gap:10px}
+.logo{width:36px;height:36px;fill:var(--teal)}
 svg{display:block;flex:none}
 a,button{font-weight:600;font-size:14px;justify-content:center;color:var(--teal);gap:7px;min-height:42px;text-decoration:none}
 a:hover{text-decoration:underline}
@@ -165,7 +165,7 @@ body{background:var(--bg)}
 header,section,#entry,dialog{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none}
 header{border-radius:0;border-width:0 0 1px}
 nav{flex-wrap:wrap;padding:10px 0}
-.logo,button{background:var(--teal);color:var(--bg);border-radius:min(var(--radius),8px)}
+button{background:var(--teal);color:var(--bg);border-radius:min(var(--radius),8px)}
 button:hover{background:var(--data)}
 .secondary,.item button,input,select,#caseDialog textarea{background:var(--bg);color:var(--ink);border-color:var(--line);border-radius:min(var(--radius),8px)}
 input,select,#caseDialog textarea{border-color:color-mix(in srgb,var(--muted) 62%,var(--bg))}
@@ -231,7 +231,7 @@ dialog::backdrop{background:#020410b8}
 [data-theme=cyberpunk] :is(h1,h2){font-family:Impact,"Arial Black",sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
 [data-theme=cyberpunk] :is(.hero,.welcome){background:linear-gradient(110deg,var(--surface) 42%,#472068);border-left:4px solid var(--data)}
 [data-theme=cyberpunk] :is(.hero,.welcome):after{content:"";position:absolute;top:0;right:0;height:8px;width:30%;background:repeating-linear-gradient(-60deg,var(--teal) 0 5px,transparent 5px 9px)}
-[data-theme=cyberpunk] :is(.logo,#sections a[aria-current],button:not(.secondary)){clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+[data-theme=cyberpunk] :is(#sections a[aria-current],button:not(.secondary)){clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
 [data-theme=cyberpunk] :focus-visible{clip-path:none!important}
 [data-theme=cyberpunk] .summary b:not(.warn){color:var(--data)}
 [data-theme=cyberpunk] :is(.hero,.welcome):before{
