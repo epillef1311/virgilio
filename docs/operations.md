@@ -80,7 +80,3 @@ unidades e os diretórios de dados da v1.0. Não use o instalador inicial
 para atualizar uma instalação existente. Preserve o estado e os backups.
 Substitua o código e as unidades do Hub e do backup em conjunto, pois
 os executáveis agora ficam em `src/` e `scripts/`.
-
-## Desenvolvimento
-
-Na raiz do projeto, execute `python3 -B -m unittest -v`. Instale o Gitleaks e ative a verificação antes de cada commit com `git config core.hooksPath .githooks`. Para gerar uma cópia limpa para revisão, execute `python3 -I -B scripts/distribution.py ../virgilio-review`.

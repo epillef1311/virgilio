@@ -2,9 +2,9 @@
 
 [Português](README.md)
 
-I built VIRGILIO to keep an eye on my home network and the Debian server running on my iMac. It started as a security lab with Wazuh.
+I built VIRGILIO to monitor my home network and the Debian server on my iMac. The project grew out of a security lab I set up with Wazuh.
 
-I use the dashboard to see which devices have joined the network, investigate login attempts and check server health. Everything runs locally with Python and SQLite.
+I wrote a Python collector that stores device activity, login attempts and server metrics in SQLite. The dashboard lets me trace an incident back to the event that triggered it. Everything runs locally.
 
 ![VIRGILIO overview with sample data](docs/screenshots/pulso.png)
 
@@ -16,6 +16,8 @@ With Python 3.13 and OpenSSL installed, run this from the project root.
 python3 -I -B demo/demo.py
 ```
 
-The terminal prints the local address, username and temporary password. The demo uses synthetic data and a self-signed certificate. Press Ctrl+C to stop it.
+Open the HTTPS address printed in the terminal and sign in as `demo` with the temporary password. The demo uses a self-signed certificate and sample data. It runs on your computer without monitoring your network.
 
-[Debian setup](docs/operations.en.md) · [Architecture](docs/architecture.en.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+The interface is in Portuguese. Open **Incidentes** and select **Dispositivo fora do inventário** to inspect the event that flagged an unknown device. Press `Ctrl+C` in the terminal to stop the demo.
+
+[Debian setup](docs/operations.en.md) · [Architecture](docs/architecture.en.md) · [Access and permissions](docs/access.en.md) · [MIT license](LICENSE)

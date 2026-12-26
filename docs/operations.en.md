@@ -74,9 +74,3 @@ Health samples last 24 hours. Behavioral comparisons use up to 14 days. Reports 
 ## Upgrading from v1.0
 
 VIRGILIO is the new name for Sentinel Home. Version 1.1 keeps the unit names and data directories from v1.0. Do not run the first-time installer on an existing installation. Preserve your state and backups. Update the code and both the Hub and backup units together because the executables now live in `src/` and `scripts/`.
-
-## Development
-
-Run `python3 -B -m unittest -v` from the root. Install Gitleaks and
-enable the hook with `git config core.hooksPath .githooks`. Create a clean
-review copy with `python3 -I -B scripts/distribution.py ../virgilio-review`.
