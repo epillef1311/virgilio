@@ -1,0 +1,18 @@
+[Unit]
+Description=Sentinel Home verified SQLite snapshot
+After=imac-hub.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/imac-hub
+ExecStart=/usr/bin/python3 -I -B maintenance.py backup
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+LimitCORE=0
+TasksMax=8
+Nice=10
+TimeoutStartSec=10min
