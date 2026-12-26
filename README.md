@@ -8,6 +8,8 @@ Escrevi um coletor em Python que registra a presença de dispositivos, tentativa
 
 ![Visão geral do VIRGILIO com dados fictícios](docs/screenshots/pulso.png)
 
+[Como investigo falhas SSH](docs/investigations/ssh-authentication.md) · [Os quatro casos](docs/architecture.md#investigações) · [Modelo de ameaças](docs/threat-model.md)
+
 ## Como testar
 
 Com Python 3.13 e OpenSSL instalados, rode na raiz do projeto.

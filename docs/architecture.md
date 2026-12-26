@@ -20,13 +20,38 @@ flowchart LR
 sequenceDiagram
     participant C as Coletor
     participant D as SQLite
+    participant P as API autenticada
     participant U as Analista
-    C->>D: Registrar a mudança e avaliar as regras
-    U->>D: Consultar a linha do tempo pela API autenticada
-    U->>D: Vincular o identificador e o horário do evento ao incidente
-    D-->>U: Retornar a evidência salva e a revisão
-    U->>D: Resolver ou descartar com a revisão esperada
+    C->>D: Gravar a transição e correlacionar na mesma transação
+    U->>P: Consultar incidente
+    P->>D: Ler evidências e revisão
+    D-->>P: Retornar registro atual
+    P-->>U: Mostrar histórico do incidente
+    U->>P: Enviar decisão e revisão esperada
+    P->>D: Conferir revisão e registrar ação
 ~~~
+
+## Investigações
+
+A demonstração abre casos fictícios diretamente para explorar a interface. Os testes abaixo exercitam a lógica de detecção com entradas simuladas e armazenamento descartável. Cada estudo inclui uma linha do tempo, uma decisão e um comando para reproduzir o resultado.
+
+- [Falhas de autenticação SSH](investigations/ssh-authentication.md)
+- [Dispositivos fora do inventário](investigations/unknown-device.md)
+- [Integridade de arquivos e queda de serviços](investigations/file-integrity.md)
+- [Presença fora do horário habitual](investigations/unusual-access.md)
+
+## Da observação ao incidente
+
+A [coleta](../src/virgilio/monitor.py) compara cada observação com o [estado salvo](../src/virgilio/storage.py). Uma transição pode gerar um evento. O [motor de correlação](../src/virgilio/correlation.py) avalia as evidências ainda sem vínculo para cada regra ativa. Ao atingir o limite, abre um caso. Se já houver um caso ativo para a regra, anexa as novas evidências. Em caso de erro na gravação, a transação é revertida.
+
+| Regra padrão | Condição de abertura | Severidade |
+| --- | --- | --- |
+| network | 3 dispositivos distintos em revisão em 5 minutos | Média |
+| services | 2 serviços distintos passam a indisponíveis em 5 minutos | Alta |
+| ssh | O contador móvel atinge 5 falhas em 5 minutos | Alta |
+| keys | Uma mudança no estado observado de `authorized_keys` | Crítica |
+
+Administradores podem ajustar as regras. A [análise de comportamento](../src/virgilio/behavior.py) roda separadamente. A pontuação de risco nunca altera a confiança de forma automática. O [modelo de ameaças](threat-model.md) detalha os limites de acesso e os riscos residuais.
 
 ## Componentes
 

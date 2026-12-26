@@ -16,8 +16,12 @@ PUBLIC = RUNTIME + ('.gitattributes .gitignore .githooks/pre-commit .github/work
     'deploy/systemd/sentinel-smart.timer deploy/systemd/sentinel-smart.service '
     'deploy/systemd/sentinel-activity.service deploy/systemd/sentinel-ssh.service '
     'config/hub.env.example').split()
+PUBLIC += [f'docs/{guide}{suffix}.md' for guide in (
+    'threat-model', 'investigations/ssh-authentication', 'investigations/unknown-device',
+    'investigations/file-integrity', 'investigations/unusual-access'
+) for suffix in ('', '.en')]
 PUBLIC += ['tests/test_'+name+'.py' for name in (
-    'access activity behavior center correlation health incidents investigation '
+    'access activity behavior center correlation documentation health incidents investigation '
     'maintenance phase presence release virgilio upgrade').split()]
 
 

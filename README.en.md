@@ -8,6 +8,8 @@ I wrote a Python collector that stores device activity, login attempts and serve
 
 ![VIRGILIO overview with sample data](docs/screenshots/pulso.png)
 
+[How I investigate SSH failures](docs/investigations/ssh-authentication.en.md) · [All four cases](docs/architecture.en.md#investigations) · [Threat model](docs/threat-model.en.md)
+
 ## Try it
 
 With Python 3.13 and OpenSSL installed, run this from the project root.

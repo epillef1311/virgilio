@@ -20,13 +20,38 @@ flowchart LR
 sequenceDiagram
     participant C as Collector
     participant D as SQLite
+    participant P as Authenticated API
     participant U as Analyst
-    C->>D: Store transition and evaluate rules
-    U->>D: Read timeline through authenticated API
-    U->>D: Attach event ID and timestamp to a case
-    D-->>U: Return saved evidence and revision
-    U->>D: Resolve or dismiss with expected revision
+    C->>D: Store transition and correlate in one transaction
+    U->>P: Review incident
+    P->>D: Read evidence and revision
+    D-->>P: Return current record
+    P-->>U: Display incident timeline
+    U->>P: Submit decision and expected revision
+    P->>D: Check revision and append action
 ~~~
+
+## Investigations
+
+The demo opens sample cases directly so you can explore the interface. The following tests exercise detection logic with simulated inputs and disposable storage. Each case includes a timeline, a decision and a command to reproduce the result.
+
+- [SSH authentication failures](investigations/ssh-authentication.en.md)
+- [Devices outside the inventory](investigations/unknown-device.en.md)
+- [File integrity and service outages](investigations/file-integrity.en.md)
+- [Unusual device presence](investigations/unusual-access.en.md)
+
+## From observation to incident
+
+[Collection](../src/virgilio/monitor.py) compares each observation with the [stored state](../src/virgilio/storage.py). A transition can produce an event. The [correlation engine](../src/virgilio/correlation.py) checks unlinked evidence against the enabled rule. It opens a case when the threshold is met or attaches new evidence to the active case for that rule. A failed write rolls back the transaction.
+
+| Default rule | Trigger | Severity |
+| --- | --- | --- |
+| network | 3 distinct devices under review in 5 minutes | Medium |
+| services | 2 distinct services become unavailable in 5 minutes | High |
+| ssh | Rolling count reaches 5 failures in 5 minutes | High |
+| keys | One change in the observed state of `authorized_keys` | Critical |
+
+Administrators can adjust rules. The [behavior module](../src/virgilio/behavior.py) runs separately. A device risk score never changes trust automatically. See the [threat model](threat-model.en.md) for trust boundaries and remaining risks.
 
 ## Components
 
