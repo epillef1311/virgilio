@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily VIRGILIO backup
+
+[Timer]
+OnCalendar=*-*-* 03:15:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+Unit=sentinel-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,6 +1,6 @@
 # Security policy
 
-The 1.0.x line is the maintenance target. Earlier development snapshots have no separate maintenance branch.
+VIRGILIO is the new name for Sentinel Home. The 1.0.x line remains supported while 1.1 is in development. Earlier development snapshots have no separate maintenance branch.
 
 ## Private reports
 

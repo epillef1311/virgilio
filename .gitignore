@@ -16,9 +16,9 @@ id_*
 *.zip
 *.tar*
 *.png
-!docs/pulso.png
-!docs/matrix.png
-!docs/cyberpunk.png
+!docs/screenshots/pulso.png
+!docs/screenshots/matrix.png
+!docs/screenshots/cyberpunk.png
 *.csv
 *.cer
 *.pfx

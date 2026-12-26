@@ -1,4 +1,4 @@
-name: Sentinel Home checks
+name: VIRGILIO checks
 on: [push, pull_request]
 permissions:
   contents: read
@@ -27,6 +27,6 @@ jobs:
       - run: python -B -m unittest -v
       - name: Test clean distribution
         run: |
-          python -I -B distribution.py "$RUNNER_TEMP/clean"
+          python -I -B scripts/distribution.py "$RUNNER_TEMP/clean"
           cd "$RUNNER_TEMP/clean"
           python -B -m unittest -v

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iMac Hub · Painel da casa</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182f2b;font:15px "Segoe UI",Arial,sans-serif}main{width:min(1120px,92%);margin:auto;padding-bottom:38px}
+header,.row,footer,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:82px}strong{font-size:20px;letter-spacing:-.7px}.brand,.line{display:flex;align-items:center;gap:10px}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{background:#183f35;color:white;width:37px;height:37px;padding:7px;border-radius:12px}
+.live,.state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#396b55}.live:before,.state:before{content:"";width:7px;height:7px;background:#39aa74;border-radius:100%}
+.off{color:#9d5226}.off:before{background:#d58141}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#123734;color:white;border-radius:23px;padding:36px 40px}
+#art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.tag{font-size:11px;font-weight:bold;letter-spacing:2px;color:#cde1ce}
+h1{font-size:clamp(39px,5vw,58px);letter-spacing:-2.7px;margin:8px 0 16px;line-height:1.1}
+.hero .line{font-size:14px;gap:18px;flex-wrap:wrap;color:#eef5ee}
+.hero span{display:inline-flex;align-items:center;gap:6px}.hero svg{width:17px}
+.head{margin:29px 0 14px}h2{font-size:21px;letter-spacing:-.65px;margin:0}
+small,footer{color:#61746e;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card,dialog{background:white;border:1px solid #dfe5df;border-radius:18px;color:inherit;padding:21px;text-align:left;min-width:0}
+button,a{font:inherit;text-decoration:none;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:0}
+.link{transition:transform .18s,border-color .18s,box-shadow .18s}
+.link:hover{transform:translateY(-2px);border-color:#93b6a3;box-shadow:0 5px 15px #153c3210}
+.icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#e7ebff;color:#6551bc}
+.icon svg{width:27px;height:27px}.blue{background:#e3f1fc;color:#2268b2}.gold{background:#fff0d6;color:#ab6616}
+.link .row:last-child{margin-top:18px}.link b{font-size:19px;letter-spacing:-.5px;display:block;margin-bottom:4px}.link .row:last-child>svg{color:#6d8279}
+.metric b{font-size:14px;font-weight:600}.metric svg{color:#538171;width:19px}.num{font-size:31px;font-weight:600;letter-spacing:-1.3px;margin:12px 0 7px;font-variant-numeric:tabular-nums}
+.num span{font-size:15px;letter-spacing:0;color:#64766e;font-weight:400}
+.bar{height:7px;background:#e9eee9;border-radius:10px;overflow:hidden;margin:15px 0 8px}
+.bar i{display:block;height:100%;background:#328568;border-radius:8px;transition:width .4s}#db{background:#ce8844}
+#cpuplot{height:39px;width:100%;display:block}
+.network{margin-top:15px;display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:20px}
+#traffic{width:100%;height:78px;display:block}
+.rx{color:#13765e}.tx{color:#a35d23}.rates{display:flex;gap:26px;margin-top:15px}.rates b{display:block;margin-top:4px;font-size:16px}footer{margin-top:20px;flex-wrap:wrap}
+dialog{width:min(440px,94%);padding:26px}dialog::backdrop{background:#0d292675}
+dialog p{line-height:1.5}dialog input{width:100%;padding:12px;margin-top:7px;background:#f4f7f5;border:1px solid #dce4de;border-radius:9px;font:14px monospace}dialog label{display:block;margin-top:16px;font-weight:600}dialog button{font-size:14px;color:#17664d;font-weight:600}
+@media(max-width:760px){header{height:68px}.grid{grid-template-columns:1fr}.hero{padding:26px 21px}.hero .line{gap:8px;font-size:12px}.card{padding:16px}.link{display:flex;position:relative;align-items:center;gap:13px}.link .state{position:absolute;right:15px}.link .row:last-child{margin:0}.link .row:last-child>svg{display:none}.link b{font-size:17px}.network{display:block}#traffic{margin-top:15px}.head{margin-top:23px}.head small{font-size:12px}.grid{gap:10px}#cpuplot{height:46px}.num{font-size:27px}header small{display:none}.hero .tag{text-shadow:0 1px 3px #123}.rates{gap:36px}}
+#sentinel{margin-top:20px;padding:22px}
+#sentinel h2{font-size:20px;margin:0}
+#sentinel p{font-size:14px;line-height:1.6;color:#52655e}
+#events div{border-top:1px solid #e5ece8;padding:10px 0;font-size:14px;line-height:1.5}
+#events b{color:#965017;margin-right:10px}
+#events .info{color:#396b55}
+</style>
+<main>
+<header><strong class="brand"><i data-icon="house"></i>Casa</strong><div class="line"><small>Rede local</small><span id="live" class="live off">Conectando</span></div></header>
+<section class="hero"><canvas id="art" aria-hidden="true"></canvas><div class="tag">SERVIDOR DOMÉSTICO</div><h1>iMac Hub</h1><div class="line"><span><i data-icon="server"></i><span id="hub-host"></span></span><span><i data-icon="clock"></i><span id="up">—</span></span></div></section>
+<div class="head"><h2>Serviços</h2><small id="count"></small></div>
+<div class="grid" id="cards"></div>
+<div class="head"><h2>Desempenho</h2><small id="stamp"></small></div>
+<div class="grid">
+<section class="card metric"><div class="row"><b class="line"><i data-icon="cpu"></i>Processador</b><small id="temp"></small></div><div class="num" id="cpu">—</div><canvas id="cpuplot" aria-label="Uso recente do processador"></canvas></section>
+<section class="card metric"><b class="line"><i data-icon="ram"></i>Memória RAM</b><div class="num" id="ram">—</div><div class="bar"><i id="rb"></i></div><small id="rfree"></small></section>
+<section class="card metric"><b class="line"><i data-icon="disk"></i>Armazenamento</b><div class="num" id="disk">—</div><div class="bar"><i id="db"></i></div><small id="dfree"></small></section>
+</div>
+<section class="card metric network"><div><b class="line"><i data-icon="net"></i>Tráfego de rede</b><div class="rates"><div class="rx">↓ Entrada<b id="rx">—</b></div><div class="tx">↑ Saída<b id="tx">—</b></div></div></div><canvas id="traffic" aria-label="Entrada e saída de dados nos últimos dois minutos"></canvas></section>
+<section class="card" id="sentinel">
+<div class="row"><h2>VIRGILIO</h2><span class="live off" id="watch">Conectando</span></div>
+<p id="coverage"></p>
+<p><a id="secureLink" hidden href="/seguranca">Abrir painel de segurança →</a></p>
+<b>Eventos recentes</b><div id="events"></div>
+</section>
+<footer><span>iMac Hub</span><span>Gráficos dos últimos 2 minutos</span></footer>
+</main>
+<dialog id="folders"><div class="row"><h2>Arquivos da rede</h2><button onclick="this.closest('dialog').close()">Fechar</button></div><p>No Windows, pressione <b>Win + E</b> e abra a unidade ou cole o caminho na barra de endereço.</p></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const icons={house:'M3 11 12 3 21 11V21H3Z M9 21V14H15V21',server:'M3 4H21V11H3Z M3 13H21V20H3Z M7 7h1 M7 16h1',clock:'M12 2a10 10 0 1 0 .01 0 M12 6v6l4 2',cpu:'M5 5H19V19H5Z M9 9H15V15H9Z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',ram:'M2 6h20v11H2Z M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2',disk:'M2 14l3-10h14l3 10v6H2Z M2 14h20m-5 3h1',net:'M2 12h5l3-8 4 16 3-8h5',play:'M11 3Q12 1 13 3L22 19Q23 21 20 21H4Q1 21 2 19Z M12 10l4 7H8Z',down:'M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5',folder:'M2 5h8l2 3h10v12H2Z M2 10h20',arrow:'M5 19 19 5M6 5h13v13',right:'M9 5l7 7-7 7'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon))
+;[['Jellyfin','Filmes, séries e música','play','',8096],['qBittorrent','Gerenciar downloads','down','blue',8080],['Arquivos','Compartilhamentos de rede','folder','gold',0]].forEach(([name,desc,key,color,port],i)=>{
+ const el=document.createElement(port?'a':'button')
+ el.className='card link'
+ if(port&&document.documentElement.hasAttribute('data-demo'))el.setAttribute('aria-disabled','true')
+ else if(port){el.href='http://'+location.hostname+':'+port+'/';el.target='_blank';el.rel='noopener noreferrer'}else el.onclick=()=>$('folders').showModal()
+ el.innerHTML='<div class="row"><span class="icon '+color+'">'+icon(key)+'</span><span class="state off" id="s'+i+'">—</span></div><div class="row"><div><b>'+name+'</b><small>'+desc+'</small></div>'+icon(port?'arrow':'right')+'</div>'
+ $('cards').append(el)
+})
+$('hub-host').textContent=location.hostname
+fetch('/shares').then(r=>r.json()).then(shares=>shares.forEach(([letter,share])=>{
+ const l=document.createElement('label'),v=document.createElement('input'),btn=document.createElement('button')
+ l.textContent=letter+': · '+share
+ v.value='\\\\'+location.hostname+'\\'+share;v.readOnly=true;v.onclick=()=>v.select()
+ btn.textContent='Copiar';btn.style.float='right';btn.onclick=e=>{e.preventDefault();v.select();btn.textContent=document.execCommand('copy')?'Copiado':'Use Ctrl+C'}
+ l.prepend(btn);l.append(v);$('folders').append(l)
+})).catch(()=>console.warn('Compartilhamentos indisponíveis'))
+function canvas(id){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2)
+ c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);return [g,w,h]
+}
+function art(){
+ const [g,w,h]=canvas('art');let seed=36;const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#86b6ac');sky.addColorStop(.69,'#f8cb8e');sky.addColorStop(1,'#ffd18d');g.fillStyle=sky;g.fillRect(0,0,w,h)
+ const x=w*.794,y=h*.37,r=Math.min(w*.087,h*.19)
+ g.fillStyle='#ffe4a5';g.beginPath();g.arc(x,y,r,0,7);g.fill()
+ for(let j=0;j<3;j++){g.strokeStyle='#ffedbd59';g.beginPath();g.arc(x,y,r+10+j*11,0,7);g.stroke()}
+ const layers=[[.62,.49,.57,.28,.46,.23,.45,.65,.36,.19,.32],[.48,.6,.45,.51,.65,.54,.41,.66,.51,.47,.25],[.65,.7,.63,.48,.53,.71,.64,.77,.7,.52,.44],[.8,.7,.74,.75,.66,.62,.76,.86,.79,.73,.59],[.8,.82,.92,.8,.87,.71,.81,.96,.92,.8,.68]]
+ layers.forEach((a,j)=>{
+ const col=['#779e90','#517f74','#35675e','#1d5048','#103d36'][j];g.fillStyle=col
+ function py(t){let f=t*10,i=Math.floor(f);return h*(a[i]+(a[i+1]-a[i])*(f-i)+.015*Math.sin(51*t+j)+.009*Math.cos(t*111))}
+ g.beginPath();g.moveTo(0,h);for(let i=0;i<w;i+=2)g.lineTo(i,py(i/w)+rand()*3);g.lineTo(w,h);g.fill()
+ if(j>=2)for(let i=0;i<w;i+=2+rand()*6){let base=py(i/w)+6,z=(5+rand()**3*(j===4?55:18))*(i>w*.89?1.55:1)
+ g.beginPath();g.moveTo(i,base-z);for(let k=1;k<=4;k++){g.lineTo(i+z*.047*k,base-z+k*z/4);g.lineTo(i+z*.02*k,base-z+k*z/4)}g.lineTo(i-z*.18,base);for(let k=3;k>0;k--){g.lineTo(i-z*.02*k,base-z+k*z/4);g.lineTo(i-z*.047*k,base-z+k*z/4)}g.fill()}
+ })
+ const fog=g.createLinearGradient(0,0,w,0);fog.addColorStop(0,'#0c322f');fog.addColorStop(w<620?.4:.25,'#103935ed');fog.addColorStop(.72,'#10393500');g.fillStyle=fog;g.fillRect(0,0,w,h)
+ for(let i=0;i<5;i++){let bx=x-r-23-rand()*w*.12,by=14+rand()*h*.2;g.beginPath();g.strokeStyle='#244940';g.moveTo(bx-5,by);g.quadraticCurveTo(bx-1,by,bx,by+3);g.quadraticCurveTo(bx+2,by,bx+5,by-1);g.stroke()}
+}
+function plot(id,arr,colors,limit){
+ let [g,w,h]=canvas(id);let max=limit||Math.max(.1,...arr.flat())*1.12
+ for(let j=0;j<4;j++){g.fillStyle='#e4ebe6';g.fillRect(0,3+j*(h-6)/3,w,1)}
+ colors.forEach((color,k)=>{let dx=w/59,start=w-(arr.length-1)*dx;g.beginPath();arr.forEach((v,i)=>g.lineTo(start+i*dx,h-3-v[k]/max*(h-6)));g.strokeStyle=color;g.lineWidth=2;g.stroke();g.lineTo(w,h);g.lineTo(start,h);g.fillStyle=color+'16';g.fill()})
+}
+const fmt=(x,n=1)=>x.toLocaleString('pt-BR',{maximumFractionDigits:n}),text=(id,s)=>$(id).textContent=s
+const state=(id,msg,off)=>{text(id,msg);$(id).classList.toggle('off',off)}
+async function update(){
+ try{
+ const a=await (await fetch('/status',{signal:AbortSignal.timeout(5000)})).json()
+ const [p,r,t]=a.history.at(-1),[u,v]=a.ram,[used,free]=a.disk
+ state('live','Online',false);a.services.forEach((on,i)=>state('s'+i,on?'Online':'Offline',!on))
+ text('count',a.services.filter(Boolean).length+' de 3 online');text('up','Ligado há '+(a.uptime>=86400?Math.floor(a.uptime/86400)+'d ':'')+Math.floor(a.uptime/3600)%24+'h '+Math.floor(a.uptime/60)%60+'min')
+ text('stamp','Atualizado às '+a.time);text('temp',a.temp==null?'':a.temp+' °C')
+ text('cpu',fmt(p)+'%');text('rx',fmt(r,2)+' Mbps');text('tx',fmt(t,2)+' Mbps')
+ $('ram').innerHTML=fmt(u)+' <span>de '+fmt(v)+' GiB</span>';$('disk').innerHTML=fmt(free)+' <span>GiB livres</span>'
+ $('rb').style.width=100*u/v+'%';$('db').style.width=100*used/(used+free)+'%'
+ text('rfree',fmt(v-u)+' GiB disponíveis');text('dfree',fmt(used)+' GiB usados · '+fmt(100*used/(used+free),0)+'%')
+ plot('cpuplot',a.history.map(v=>[v[0]]),['#328568'],100);plot('traffic',a.history.map(v=>v.slice(1)),['#168063','#d58a3a'])
+ }catch{state('live','Sem dados',true);text('count','');for(let i=0;i<3;i++)state('s'+i,'—',true);text('stamp','Dados indisponíveis');for(const id of ['cpu','temp','ram','disk','dfree','rfree','rx','tx','up'])text(id,'—');for(const id of ['rb','db'])$(id).style.width='0';canvas('traffic');canvas('cpuplot')}
+ setTimeout(update,2500)
+}
+async function securityUpdate(){
+ try{
+  const s=await (await fetch('/sentinel',{signal:AbortSignal.timeout(5000)})).json()
+  if(!s.ts)throw Error()
+  const stamp=new Date(s.ts*1000).toLocaleTimeString('pt-BR')
+  state('watch',stamp,false)
+  text('coverage',s.observed+' na tabela ARP · '+s.unknown+' fora do inventário · '+s.checked+' arquivos monitorados · '+
+    (s.ssh===null?(s.ssh_status==='denied'?'SSH sem permissão':'SSH indisponível'):s.ssh+' falhas SSH em 5 min')+
+    (s.enrolled?'':' · Inventário vazio. Dispositivos sem cadastro podem ser da família.'))
+  text('events',s.events.length?'':'Nenhum evento registrado.')
+  for(const [ts,level,message] of s.events){
+   const row=document.createElement('div'),badge=document.createElement('b')
+   badge.textContent=level
+   if(level==='Info')badge.className='info'
+   row.append(badge,message+' · '+new Date(ts*1000).toLocaleString('pt-BR'))
+   $('events').append(row)
+  }
+ }catch{
+  state('watch','Sem dados',true);text('coverage','Coleta indisponível');text('events','—')
+ }
+ setTimeout(securityUpdate,15000)
+}
+$('secureLink').hidden=location.protocol!=='https:'
+art();window.addEventListener('resize',art);update();securityUpdate()
+</script></html>

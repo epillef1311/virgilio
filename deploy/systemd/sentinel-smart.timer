@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic VIRGILIO SMART checks
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target
