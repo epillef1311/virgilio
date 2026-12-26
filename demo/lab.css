@@ -1,0 +1,33 @@
+#lab{margin-block:22px;overflow-wrap:anywhere}
+#lab .row,#lab .tools{flex-wrap:wrap;gap:12px}
+#lab h1{font-size:clamp(24px,3vw,32px);margin:6px 0 0}
+#lab h2{margin:0;font-size:18px}
+#lab p{color:var(--muted);line-height:1.5;margin:10px 0 18px}
+#lab button{min-height:44px;justify-content:center}
+#labChoices{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+#labChoices button{flex:1 1 auto;padding:8px 12px}
+#labChoices button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+#lab ol{list-style:none;padding:0;margin:16px 0 0}
+#labSteps{display:flex;gap:6px}
+#labSteps li{flex:1;border-top:3px solid var(--line);color:var(--muted);padding-top:8px;font-size:14px}
+#labSteps li.done{border-color:var(--teal);color:var(--teal)}
+#labSteps li[aria-current]{font-weight:bold}
+.labGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+#lab section{margin:18px 0 0;min-width:0;padding:22px}
+#labLog li{position:relative;padding:0 0 20px 20px;border-left:1px solid var(--line);margin-left:6px}
+#labLog li:last-child{border-color:transparent;padding-bottom:4px}
+#labLog li:before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;background:var(--data);border-radius:50%}
+#labLog li:last-child:before{background:var(--teal)}
+#labLog strong,#labLog small{display:block;line-height:1.5}
+#labLog time{color:var(--data);font:14px var(--mono)}
+#labRule,#labResult strong,#labCase strong{display:block;color:var(--teal);margin:14px 0 6px}
+#labCase:not(:empty),#labResult{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--bg);margin-top:16px}
+#labResult strong,#labCase strong{margin-top:0}
+#labGuide:not(:empty){border-left:3px solid var(--data);padding-left:12px;color:var(--ink)}
+#labAdvance{width:100%}
+#labDecision{display:grid;gap:10px}
+#labNote{font:inherit;resize:vertical;padding:10px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+#labDecision button{flex:1}
+#labStatus{color:var(--data);font-size:14px}
+#lab [hidden]{display:none!important}
+@media(max-width:930px){.labGrid{grid-template-columns:minmax(0,1fr)}#lab section{padding:16px;margin-top:8px}#labSteps li{font-size:12px}#labChoices button{font-size:14px}}

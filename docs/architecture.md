@@ -31,6 +31,22 @@ sequenceDiagram
     P->>D: Conferir revisão e registrar ação
 ~~~
 
+## Laboratório de incidentes
+
+Inicie a [demo local](../README.md#como-testar) e abra **Laboratório**. O painel começa com casos preparados. No laboratório, as observações sintéticas passam pela [lógica de coleta](../src/virgilio/monitor.py) ou pelo [módulo de comportamento](../src/virgilio/behavior.py). O exercício usa as regras padrão mesmo se você alterar as configurações em outra tela da demo.
+
+| Cenário | O que observar |
+| --- | --- |
+| Falhas SSH | Quatro falhas, uma lacuna e cinco falhas. A falta de leitura não zera o contador. |
+| Dispositivos | O primeiro endereço expira antes que três outros sinais distintos abram um caso. |
+| Integridade | O monitor calcula o hash de dados fictícios em memória. Nenhuma chave SSH é lida ou modificada. |
+| Serviços | Leituras repetidas do mesmo serviço indisponível contam uma vez. A queda do segundo dispara a regra. |
+| Presença incomum | Após oito dias de presença confirmada, a rotina muda. Abra o caso manualmente e compare o efeito de descartar e resolver sobre a pontuação. |
+
+Cada avanço envia o cenário e a etapa ao servidor autenticado da demo. O [laboratório](../demo/lab.py) reproduz a sequência até aquele ponto em um banco SQLite novo em memória. O motor de incidentes processa a investigação e o encerramento. Use somente justificativas fictícias. A tela guarda o último resultado até você reiniciar, trocar o cenário, sair ou recarregar. As decisões ficam fora do painel principal. O Hub instalado não inclui a rota nem os arquivos do laboratório.
+
+Na raiz do projeto, execute `python3 -B -m unittest -v tests.test_lab` para conferir isolamento, autenticação e resultados das detecções.
+
 ## Investigações
 
 A demonstração abre casos fictícios diretamente para explorar a interface. Os testes abaixo exercitam a lógica de detecção com entradas simuladas e armazenamento descartável. Cada estudo inclui uma linha do tempo, uma decisão e um comando para reproduzir o resultado.

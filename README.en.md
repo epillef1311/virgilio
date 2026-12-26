@@ -20,6 +20,8 @@ python3 -I -B demo/demo.py
 
 Open the HTTPS address printed in the terminal and sign in as `demo` with the temporary password. The demo uses a self-signed certificate and sample data. It runs on your computer without monitoring your network.
 
-The interface is in Portuguese. Open **Incidentes** and select **Dispositivo fora do inventário** to inspect the event that flagged an unknown device. Press `Ctrl+C` in the terminal to stop the demo.
+Open **Laboratório** in the Portuguese interface. Choose **Falhas SSH** and click **Iniciar coleta**. Step through the readings, investigate the incident and explain your decision. The exercise runs in memory. Press `Ctrl+C` in the terminal to stop the demo.
+
+[How the lab works](docs/architecture.en.md#incident-lab)
 
 [Debian setup](docs/operations.en.md) · [Architecture](docs/architecture.en.md) · [Access and permissions](docs/access.en.md) · [MIT license](LICENSE)

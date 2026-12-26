@@ -1,0 +1,35 @@
+<div id="lab" data-page="lab" hidden>
+  <div class="row">
+    <div><div class="eyebrow">Dados simulados · Demo local</div><h1>Laboratório de incidentes</h1></div>
+    <button class="secondary" id="labReset">↺ Reiniciar</button>
+  </div>
+  <p>Avance pelas leituras, confira as evidências e decida como encerrar o caso.</p>
+  <div id="labChoices" role="group" aria-label="Escolha um cenário"></div>
+  <div id="labWork" hidden>
+    <h2 id="labQuestion"></h2>
+    <ol id="labSteps"><li>1 · Coleta</li><li>2 · Análise</li><li>3 · Incidente</li></ol>
+    <div class="labGrid">
+      <section>
+        <div class="row"><h2>Evidências</h2><small>Tempo simulado</small></div>
+        <ol id="labLog"></ol>
+        <div id="labCase"></div>
+      </section>
+      <section>
+        <h2>Lógica da regra</h2>
+        <strong id="labRule"></strong>
+        <p id="labExplain"></p>
+        <p id="labGuide"></p>
+        <button id="labAdvance"></button>
+        <form id="labDecision" hidden>
+          <label for="labNote">Justificativa da decisão</label>
+          <textarea id="labNote" required maxlength="400" rows="3" placeholder="Use apenas informações fictícias"></textarea>
+          <div class="tools"><button type="submit" value="dismiss" class="secondary">Descartar</button>
+          <button type="submit" value="resolve">Resolver</button></div>
+        </form>
+        <div id="labResult" tabindex="-1" hidden></div>
+      </section>
+    </div>
+  </div>
+  <p id="labStatus" role="status"></p>
+  <small>O exercício usa regras padrão e um banco em memória. Trocar de cenário, reiniciar ou recarregar a página limpa o exercício.</small>
+</div>

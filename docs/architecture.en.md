@@ -31,6 +31,22 @@ sequenceDiagram
     P->>D: Check revision and append action
 ~~~
 
+## Incident lab
+
+Start the [local demo](../README.en.md#try-it) and select **Laboratório**. The standalone dashboard starts with prepared cases. The lab processes synthetic observations through [the actual collector logic](../src/virgilio/monitor.py) or the [behavior module](../src/virgilio/behavior.py). It uses the default rules even if you edit settings elsewhere in the demo.
+
+| Scenario | What to look for |
+| --- | --- |
+| SSH failures | Four failures, a missing reading and five failures. Missing data does not reset the counter. |
+| Devices | The first address expires before three other distinct signals open a case. |
+| Integrity | The monitor hashes synthetic bytes in memory. No SSH key is read or modified. |
+| Services | Repeated readings from one unavailable service count once. A second service triggers the rule. |
+| Unusual presence | Eight days of confirmed observations precede a change in routine. Open a manual case and compare the effect of dismissal and resolution on the score. |
+
+Each step sends a scenario identifier and step number to the authenticated demo server. The [lab](../demo/lab.py) replays that sequence in a fresh in-memory SQLite database. Investigation and closure use the incident engine. Use fictional notes only. The interface shows the latest result until you reset, switch scenarios, sign out or reload. Decisions never enter the main dashboard. The installed Hub has no lab endpoint or assets.
+
+Run `python3 -B -m unittest -v tests.test_lab` from the project root to check isolation, authentication and detection outcomes.
+
 ## Investigations
 
 The demo opens sample cases directly so you can explore the interface. The following tests exercise detection logic with simulated inputs and disposable storage. Each case includes a timeline, a decision and a command to reproduce the result.

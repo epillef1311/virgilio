@@ -12,11 +12,48 @@ import threading
 import time
 
 if __name__=='__main__':
-    sys.path[:0] = [str(Path(__file__).resolve().parents[1]/p) for p in ('src','scripts')]
+    sys.path[:0] = [str(Path(__file__).resolve().parents[1]/p) for p in ('src','scripts','demo')]
 
 from virgilio import access, behavior, center, health, incidents, presence, storage
 
+import lab
+
 DAY = 86400
+ASSETS = Path(__file__).resolve().parent
+
+
+class DemoAccess(access.Access):
+    def authenticated(self, path, q, data, session):
+        if path.path=='/api/v1/lab':
+            if data is None or path.query:
+                return 400,{},None
+            return 200,lab.replay(data),None
+        return super().authenticated(path,q,data,session)
+
+
+def demo_handler(server):
+    class DemoHandler(server.Handler):
+        def do_GET(self):
+            if self.headers.get('Host') != f'{server.HOST}:{server.PORT}':
+                return self.send_error(403)
+            if self.path=='/seguranca':
+                page = (server.FRONTEND/'pages/security.html').read_text(encoding='utf8')
+                page = page.replace('VIRGILIO · v1.1.0','VIRGILIO · v1.2.0 · Demo')
+                for marker, addition in [
+                    ('<template id="art">', '<link rel="stylesheet" href="/ui/lab.css">'),
+                    ('<a href="#behavior">', (ASSETS/'lab-link.html').read_text(encoding='utf8')),
+                    ('</main>', (ASSETS/'lab.html').read_text(encoding='utf8')),
+                    ('<script src="/ui/app.js">', '<script src="/ui/lab.js"></script>'),
+                ]:
+                    if page.count(marker)!=1:
+                        raise RuntimeError('Missing or ambiguous demo insertion point')
+                    page = page.replace(marker,addition+marker,1)
+                return self.reply(page.encode(),'text/html')
+            if self.path in ('/ui/lab.js','/ui/lab.css'):
+                mime = 'text/css' if self.path.endswith('.css') else 'text/javascript'
+                return self.reply((ASSETS/Path(self.path).name).read_bytes(),mime)
+            super().do_GET()
+    return DemoHandler
 
 
 def seed(db, folder, now):
@@ -77,9 +114,9 @@ def main():
         sample.update(time='12:00:00',disk=[126,374])
         server.data=json.dumps(sample).encode()
         server.PAGE=server.PAGE.replace(b'<html ',b'<html data-demo ',1)
-        with server.Local(('127.0.0.1',0),server.Handler) as hub:
+        with server.Local(('127.0.0.1',0),demo_handler(server)) as hub:
             server.PORT=hub.server_port
-            hub.access=access.Access(folder,folder/'events.db')
+            hub.access=DemoAccess(folder,folder/'events.db')
             def update():
                 server.publish(dict(ts=int(time.time()),observed=5,unknown=1,enrolled=4,
                                     ssh=0,ssh_accepted=3,ssh_status='ok',checked=28,events=events))

@@ -20,6 +20,8 @@ python3 -I -B demo/demo.py
 
 Abra o endereço HTTPS que aparece no terminal e entre com o usuário `demo` e a senha temporária. A demonstração usa um certificado autossinado e dados fictícios. Ela roda no seu computador sem monitorar sua rede.
 
-Em **Incidentes**, abra **Dispositivo fora do inventário** para ver o evento que sinalizou a presença de um dispositivo desconhecido. Para encerrar a demonstração, pressione `Ctrl+C` no terminal.
+Abra **Laboratório**, selecione **Falhas SSH** e clique em **Iniciar coleta**. Avance pelas leituras, investigue o incidente e justifique sua decisão. O exercício roda em memória. Para encerrar a demo, pressione `Ctrl+C` no terminal.
+
+[Como funciona o laboratório](docs/architecture.md#laboratório-de-incidentes)
 
 [Instalação no Debian](docs/operations.md) · [Arquitetura](docs/architecture.md) · [Acesso e permissões](docs/access.md) · [Licença MIT](LICENSE)

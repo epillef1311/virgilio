@@ -105,6 +105,10 @@ class Access:
                     return 200,{},COOKIE+'='+FLAGS+'; Max-Age=0'
                 if session['role']!='admin' and path.path!='/api/v1/center/read':
                     return 403,{},None
+        return self.authenticated(path,q,data if write else None,session)
+
+    def authenticated(self, path, q, data, session):
+        write = data is not None
         if not write and path.path=='/api/session':
             return 200,session,None
         with closing(sqlite3.connect(self.db.resolve().as_uri()+'?mode=rw',uri=True,timeout=2)) as db:
